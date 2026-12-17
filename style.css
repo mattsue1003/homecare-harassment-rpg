@@ -173,8 +173,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .kcard #kcBody ul,.kcard #kcBody ol{margin:4px 0 12px 1.4em}
 .kcard #kcBody li{margin-bottom:5px}
 .kcard #kcBody h5{font-family:var(--serif);font-size:18px;margin:14px 0 6px;color:var(--blue)}
-.kcard table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
-.kcard th,.kcard td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.6}
+.kcard table,.fb-body table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
+.kcard th,.kcard td,.fb-body th,.fb-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.6}
 .kcard th{background:#f1ead9}
 .kcard .law{padding:10px 14px;background:#f1ead9;border-left:3px solid var(--plum);font-size:14px;line-height:1.7}
 .src{margin-top:36px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:5px;font-size:14px;line-height:1.85;color:#4b4338}
