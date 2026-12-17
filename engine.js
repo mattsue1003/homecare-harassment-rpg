@@ -19,6 +19,7 @@ if (window.claude?.hot?.snapshot) window.claude.hot.snapshot(() => ({store, S}))
 /* ---------- 畫面切換 ---------- */
 function screen(id){
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  if (id !== 'game') hush();
   if (id !== 'game') location.hash = id === 'home' ? '' : id;
   if (id === 'home') refreshHome();
   if (id === 'sides') renderSides();
@@ -68,6 +69,18 @@ function unlock(id){
   $('knowCount').textContent = store.seen.length;
 }
 
+/* ---------- 語音 ---------- */
+const voice = new Audio(); voice.preload = 'auto';
+function hush(){ try { voice.pause(); } catch(e){} }
+function speak(h){
+  hush();
+  if (!h || store.mute) return;
+  voice.src = 'audio/' + h + '.mp3'; voice.currentTime = 0;
+  const p = voice.play(); if (p && p.catch) p.catch(() => {});
+}
+function refreshVoiceBtn(){ const b = $('btnVoice'); b.textContent = store.mute ? '靜音' : '有聲'; b.title = store.mute ? '點一下開啟對話語音' : '點一下關閉對話語音'; b.classList.toggle('off', !!store.mute); }
+let curVo = null;
+
 /* ---------- 打字 ---------- */
 let typing = null, waiting = null;
 function say({name, text, mode, face, cls}){
@@ -78,6 +91,7 @@ function say({name, text, mode, face, cls}){
   $('chara').classList.toggle('dim', !!face || mode === 'narr');
   const el = $('dText'); el.textContent = ''; $('dNext').classList.remove('on');
   S.log.push({n:name || '', t:text, m:mode});
+  speak(curVo);
   let k = 0;
   const done = () => { clearInterval(typing); typing = null; el.textContent = text; $('dNext').classList.add('on'); waiting = next; };
   waiting = done;
@@ -92,10 +106,11 @@ function advance(){
 
 /* ---------- 主迴圈 ---------- */
 function next(){
-  waiting = null;
+  waiting = null; hush();
   const sc = SCENES[S.scene];
   if (!sc || S.i >= sc.length) return;
   const st = sc[S.i++];
+  curVo = (typeof VO !== 'undefined' && VO[S.scene]) ? VO[S.scene][S.i - 1] : null;
   if (st.if && !S.flags[st.if]) return next();
   if (st.ifn && S.flags[st.ifn]) return next();
   persist();
@@ -304,6 +319,8 @@ $('btnLog').onclick = () => {
   ov('ovLog', true); const L = $('logList'); L.scrollTop = L.scrollHeight;
 };
 $('btnMenu').onclick = () => ov('ovMenu', true);
+$('btnVoice').onclick = () => { store.mute = !store.mute; if (store.mute) hush(); refreshVoiceBtn(); persist(); };
+refreshVoiceBtn();
 $('btnKnow').onclick = $('mKnow').onclick = () => { ov('ovMenu', false); screen('know'); };
 $('mRestart').onclick = () => start(S.story);
 $('mHome').onclick = () => { ov('ovMenu', false); inGame = false; screen('home'); };

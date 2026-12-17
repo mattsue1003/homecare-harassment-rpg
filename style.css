@@ -220,3 +220,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 [hidden]{display:none!important}
 .ckresult ul{margin:4px 0 8px 1.4em}
+
+.hbtn{white-space:nowrap}
+.hbtn.off{opacity:.6}
+@media (max-width:520px){.hbtn{padding:4px 7px}}
